@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10111a" />
+    <title>CodingCommunity | Chat & Ranks</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="login-screen" id="loginScreen">
+      <div class="login-card">
+        <div class="brand-mark brand-mark-large" aria-label="Nova Community logo"><span>✦</span></div>
+        <p class="eyebrow">YOUR COMMUNITY, YOUR COSMOS</p>
+        <h1>Welcome to <span>CodingCommunity</span></h1>
+        <p class="login-copy">Enter your details to join the conversation and discover community perks.</p>
+        <form class="login-form" id="loginForm">
+          <label for="loginUserName">User name <span>(new accounts)</span></label>
+          <input id="loginUserName" name="username" type="text" placeholder="Choose a user name for a new account" autocomplete="username" />
+          <label for="serverName">Pre-Server name <span>(new accounts)</span></label>
+          <input id="serverName" name="serverName" type="text" placeholder="Your server name" />
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" name="password" type="password" placeholder="Your password" autocomplete="current-password" required />
+          <button class="button discord-button" id="loginButton" type="submit">Continue</button>
+        </form>
+        <p class="fine-print">Demo accounts are stored only in this browser. Returning users sign in with their email and password; passwords are saved as local hashes. This is not secure account authentication.</p>
+      </div>
+      <div class="login-glow glow-one"></div><div class="login-glow glow-two"></div>
+    </div>
+
+    <div class="app-shell hidden" id="appShell">
+      <aside class="sidebar">
+        <a class="brand" href="#home" aria-label="Nova home">
+          <div class="brand-mark"><span>✦</span></div>
+          <div><strong>CodingCommunity</strong><small>COMMUNITY</small></div>
+        </a>
+        <div class="sidebar-label">COMMUNITY</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="chat"><span class="nav-icon">▤</span> Community chat <span class="online-dot"></span></button>
+          <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span> Settings</button>
+          <button class="nav-item" data-view="conversations"><span class="nav-icon">@</span> Groups &amp; DMs</button>
+          <button class="nav-item" data-view="shop"><span class="nav-icon">✧</span> Rank shop</button>
+        </nav>
+        <div class="sidebar-label channels-label">TEXT CHANNELS <button class="tiny-add" aria-label="Add channel">+</button></div>
+        <div class="channel-list">
+          <button class="channel active-channel" data-channel="general"><span>#</span> general</button>
+          <button class="channel" data-channel="introductions"><span>#</span> introductions</button>
+          <button class="channel" data-channel="showcase"><span>#</span> showcase</button>
+          <button class="channel" data-channel="help"><span>#</span> help</button>
+          <button class="channel" data-channel="off-topic"><span>#</span> off-topic</button>
+          <button class="channel" data-channel="server-ip"><span>#</span> server-ip</button>
+        </div>
+        <div class="sidebar-label conversations-label">GROUPS AND DMs <button class="tiny-add" id="addConversationButton" type="button" aria-label="Create a DM or private group">+</button></div>
+        <div class="conversation-list" id="conversationList"></div>
+        <div class="sidebar-bottom">
+          <div class="server-status"><span class="online-dot"></span><div><strong>All systems online</strong><small>Community is thriving</small></div></div>
+          <button class="user-profile" id="profileButton"><span class="avatar user-avatar">Y</span><span class="profile-name"><strong id="userName">Your profile</strong><small>Community member</small></span><span class="profile-menu">···</span></button>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand"><div class="brand-mark"><span>✦</span></div><strong>CodingCommunity</strong></div>
+          <div class="breadcrumb"><span id="topSection">Community chat</span><span class="breadcrumb-slash">/</span><label class="channel-select-label" for="topChannelSelect"><span class="visually-hidden">Choose channel</span><select id="topChannelSelect" aria-label="Choose channel"><option value="general"># general</option><option value="introductions"># introductions</option><option value="showcase"># showcase</option><option value="help"># help</option><option value="off-topic"># off-topic</option><option value="server-ip"># server-ip</option></select></label></div>
+          <div class="top-actions"><button class="button owner-action-button hidden" id="memberManagerButton" type="button">Manage members</button><button class="button invite-top-button" id="topInviteButton" type="button" aria-label="Invite friends" title="Invite friends">👥＋</button><button class="button bot-open-button hidden" id="botManagerButton" type="button">＋ Add bot</button><button class="icon-button" id="logoutButton" type="button" title="Log out" aria-label="Log out">↪</button><button class="icon-button" id="themeButton" title="Toggle color theme" aria-label="Toggle color theme">◐</button></div>
+        </header>
+
+        <section class="chat-view view-panel" id="chatView">
+          <div class="chat-heading"><div><p class="eyebrow">THE HEART OF NOVA</p><h1 id="channelTitle">Welcome to <span>#general</span></h1><p class="section-description">Good vibes, great people. Say hello and join the conversation.</p></div><div class="heading-badge">✦ &nbsp; EST. 2025</div></div>
+          <div class="messages" id="messages" aria-live="polite">
+            <div class="date-divider"><span>TODAY</span></div>
+          </div>
+          <form class="message-form" id="messageForm"><button class="attach-button" type="button" aria-label="Add attachment">＋</button><input id="messageInput" type="text" placeholder="Message #general" autocomplete="off" aria-label="Write a message" /><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
+          <p class="chat-hint">Keep it kind. Your community is better when everyone feels welcome.</p>
+        </section>
+
+        <section class="shop-view view-panel hidden" id="shopView">
+          <div class="shop-hero"><p class="eyebrow">COMMUNITY RANKS</p><h1>Find your <span>place in the community.</span></h1><p>Choose the server rank that fits you, from Member to Owner.</p><div class="shop-note">✦ &nbsp; Rank purchases are a demo. Owner may include up to $4.50 in extra charges.</div><div class="your-rank-status"><span>Your rank</span><strong id="currentRank">Member</strong></div></div>
+          <div class="rank-grid">
+            <article class="rank-card rank-member"><div class="rank-symbol">✦</div><span class="rank-label">DEFAULT RANK</span><h2>Member</h2><p class="rank-price">Free <span>/ already given</span></p><p class="rank-description">Your standard community rank.</p><ul><li>Included when you join</li><li>Access to the community</li></ul><button class="button rank-button" type="button" disabled>Already included</button></article>
+            <article class="rank-card rank-helper"><div class="rank-symbol">✧</div><span class="rank-label">LEND A HAND</span><h2>Helper</h2><p class="rank-price">$1.00 <span>/ one-time</span></p><p class="rank-description">Show your support for the community.</p><ul><li>Helper server rank</li><li>Supporter recognition</li></ul><button class="button rank-button" data-rank="Helper">Choose Helper <span>→</span></button></article>
+            <article class="rank-card rank-moderator"><div class="rank-symbol">◈</div><span class="rank-label">KEEP THINGS KIND</span><h2>Moderator</h2><p class="rank-price">$2.99 <span>/ one-time</span></p><p class="rank-description">A trusted role in the community.</p><ul><li>Moderator server rank</li><li>Moderator recognition</li></ul><button class="button rank-button" data-rank="Moderator">Choose Moderator <span>→</span></button></article>
+            <article class="rank-card rank-admin"><div class="rank-symbol">✦</div><span class="rank-label">COMMUNITY LEADERSHIP</span><h2>Admin</h2><p class="rank-price">$5.65 <span>/ one-time</span></p><p class="rank-description">A prominent community role.</p><ul><li>Admin server rank</li><li>Admin recognition</li></ul><button class="button rank-button" data-rank="Admin">Choose Admin <span>→</span></button></article>
+            <article class="rank-card rank-owner"><div class="rank-symbol">◎</div><span class="rank-label">THE HIGHEST RANK</span><h2>Owner</h2><p class="rank-price">$10.00 <span>+ up to $4.50 extra</span></p><p class="rank-description">The top rank in the community.</p><ul><li>Owner server rank</li><li>Extra charges may apply</li></ul><button class="button rank-button" data-rank="Owner">Choose Owner <span>→</span></button></article>
+          </div>
+          <p class="shop-footer">Questions about ranks? Reach out to a moderator in <button class="text-link" id="helpLink">#help</button>.</p>
+        </section>
+
+        <section class="settings-view view-panel hidden" id="settingsView">
+          <div class="settings-hero"><p class="eyebrow">YOUR ACCOUNT</p><h1>Personal settings</h1><p>Update your account details and the information shown on your profile.</p></div>
+          <form class="settings-form" id="settingsForm">
+            <div class="settings-grid">
+              <div class="settings-field"><label for="settingsUserName">User name</label><input id="settingsUserName" name="username" type="text" maxlength="40" autocomplete="username" required /></div>
+              <div class="settings-field"><label for="settingsEmail">Email</label><input id="settingsEmail" name="email" type="email" autocomplete="email" required /></div>
+              <div class="settings-field"><label for="settingsServerName">Server name</label><input id="settingsServerName" name="serverName" type="text" maxlength="60" /></div>
+              <div class="settings-field"><label for="settingsLocation">Location</label><input id="settingsLocation" name="location" type="text" maxlength="80" placeholder="Optional" /></div>
+              <div class="settings-field"><label for="settingsPronouns">Pronouns</label><input id="settingsPronouns" name="pronouns" type="text" maxlength="40" placeholder="Optional" /></div>
+              <div class="settings-field settings-wide"><label for="settingsBio">About me</label><textarea id="settingsBio" name="bio" maxlength="300" rows="4" placeholder="Share a little about yourself (optional)"></textarea></div>
+            </div>
+            <div class="password-section"><h2>Change password</h2><p>Leave these blank to keep your current password. Your current password is required to set a new one.</p>
+              <div class="settings-grid password-grid">
+                <div class="settings-field"><label for="currentPassword">Current password</label><input id="currentPassword" name="currentPassword" type="password" autocomplete="current-password" /></div>
+                <div class="settings-field"><label for="newPassword">New password</label><input id="newPassword" name="newPassword" type="password" autocomplete="new-password" /></div>
+                <div class="settings-field"><label for="confirmPassword">Confirm new password</label><input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" /></div>
+              </div>
+            </div>
+            <button class="button discord-button settings-save" type="submit">Save changes</button>
+            <p class="settings-local-note">These demo account details are stored only in this browser. This is not secure account management.</p>
+          </form>
+        </section>
+
+        <section class="conversations-view view-panel hidden" id="conversationsView">
+          <div class="settings-hero"><p class="eyebrow">PRIVATE CONVERSATIONS</p><h1>Groups &amp; DMs</h1><p>Your direct messages and private groups, all in one place.</p></div>
+          <div class="conversations-view-header"><h2>Your conversations</h2><button class="button create-conversation-button" id="createConversationFromView" type="button">＋ New conversation</button></div>
+          <div class="conversations-view-list" id="conversationsViewList"></div>
+        </section>
+
+        <section class="chat-view conversation-chat-view view-panel hidden" id="conversationChatView">
+          <div class="chat-heading"><div><p class="eyebrow">PRIVATE CONVERSATION</p><h1 id="conversationTitle">Conversation</h1><p class="section-description">A private space for your conversation.</p></div><div class="conversation-header-actions"><button class="button call-action-button" id="voiceCallButton" type="button" aria-label="Start voice call" title="Start voice call"><span aria-hidden="true">☎</span><span>Voice</span></button><button class="button call-action-button" id="videoCallButton" type="button" aria-label="Start video call" title="Start video call"><span aria-hidden="true">▣</span><span>Video</span></button><button class="button create-conversation-button" id="backToConversations" type="button">← All conversations</button></div></div>
+          <div class="messages" id="conversationMessages" aria-live="polite"></div>
+          <form class="message-form" id="conversationMessageForm"><button class="attach-button" type="button" aria-label="Add attachment">＋</button><input id="conversationMessageInput" type="text" placeholder="Write a message" autocomplete="off" aria-label="Write a private message" /><button class="send-button" type="submit" aria-label="Send message">↑</button></form>
+          <p class="chat-hint">This demo conversation is stored only in this browser.</p>
+        </section>
+      </main>
+      <aside class="right-panel"><div class="right-header"><span>YOUR COMMUNITY</span><button class="icon-button" aria-label="More community options">···</button></div><div class="community-card"><div class="cover-art"><div class="cover-orbit orbit-a"></div><div class="cover-orbit orbit-b"></div><div class="cover-star">✦</div></div><div class="community-info"><div class="community-logo"><span>✦</span></div><h2>CodingCommunity</h2><p>A place to connect, create, and belong.</p><div class="community-stats"><div><strong>2.4k</strong><small>members</small></div></div></div><button class="button invite-button" id="inviteButton">✧ &nbsp; Invite a friend</button></div><div class="right-section"><div class="right-section-title">COMMUNITY MEMBERS</div><div class="online-person"><span class="avatar avatar-purple">A<span class="status-dot"></span></span><span><strong>astra</strong><small>Community mod</small></span><span class="mini-role">MOD</span></div><div class="online-person"><span class="avatar avatar-blue">M<span class="status-dot"></span></span><span><strong>moonlit</strong><small>Listening to music</small></span><span class="mini-role star-role">✦</span></div><div class="online-person"><span class="avatar avatar-orange">J<span class="status-dot"></span></span><span><strong>juno</strong><small>In #showcase</small></span></div><div class="online-person"><span class="avatar avatar-pink">K<span class="status-dot"></span></span><span><strong>kairo</strong><small>Exploring Nova</small></span></div></div><div class="right-section" id="botDirectory"><div class="right-section-title">COMMUNITY BOTS</div><div id="botMembers"></div></div><div class="right-tip"><span>✧</span><p><strong>Good to know</strong><br />Your rank helps support the community and keeps CodingCommunity growing.</p></div></aside>
+    </div>
+    <dialog class="bot-dialog" id="conversationDialog" aria-labelledby="conversationDialogTitle">
+      <div class="bot-dialog-header"><div><p class="eyebrow">PRIVATE CONVERSATIONS</p><h2 id="conversationDialogTitle">Create a conversation</h2></div><button class="icon-button" id="closeConversationDialog" type="button" aria-label="Close conversation options">×</button></div>
+      <p class="bot-dialog-copy">Create a local demo DM or private group. Conversations are stored only in this browser.</p>
+      <form class="bot-form" id="conversationForm">
+        <label for="conversationType">Conversation type</label>
+        <select id="conversationType" name="type"><option value="dm">Direct message</option><option value="group">Private group</option></select>
+        <label for="conversationName" id="conversationNameLabel">Person’s name</label>
+        <input id="conversationName" name="name" type="text" maxlength="40" placeholder="Enter a person’s name" required />
+        <button class="button discord-button" type="submit">Create conversation</button>
+      </form>
+    </dialog>
+    <dialog class="bot-dialog invite-dialog" id="inviteDialog" aria-labelledby="inviteDialogTitle">
+      <div class="bot-dialog-header"><div><p class="eyebrow">GROW YOUR COMMUNITY</p><h2 id="inviteDialogTitle">Invite a friend</h2></div><button class="icon-button" id="closeInviteDialog" type="button" aria-label="Close invite options">×</button></div>
+      <p class="bot-dialog-copy">Share the community link with friends and relatives.</p>
+      <div class="invite-options">
+        <button class="button invite-option discord-invite-option" id="discordInvite" type="button"><span aria-hidden="true">◉</span><span class="invite-option-copy"><strong>Discord server link</strong><small>https://discord.gg/CpufbQhT4</small></span></button>
+        <button class="button invite-option whatsapp-option" id="whatsappInvite" type="button"><span aria-hidden="true">◉</span> Share on WhatsApp</button>
+        <button class="button invite-option instagram-option" id="instagramInvite" type="button"><span aria-hidden="true">◎</span> Copy link for Instagram</button>
+        <button class="button invite-option copy-option" id="copyInviteLink" type="button"><span aria-hidden="true">⧉</span> Copy invite link</button>
+      </div>
+      <p class="bot-local-note">Instagram doesn’t support pre-filling a message from websites. We’ll copy the link so you can paste it into a post or DM.</p>
+    </dialog>
+    <dialog class="bot-dialog" id="memberDialog" aria-labelledby="memberDialogTitle">
+      <div class="bot-dialog-header"><div><p class="eyebrow">OWNER TOOLS</p><h2 id="memberDialogTitle">Manage members</h2></div><button class="icon-button" id="closeMemberDialog" type="button" aria-label="Close member manager">×</button></div>
+      <p class="bot-dialog-copy">Kick the signed-in member from this browser, or ban a username from signing in on this browser.</p>
+      <form id="memberForm" class="bot-form">
+        <label for="managedUserName">Username</label>
+        <input id="managedUserName" name="username" type="text" maxlength="40" placeholder="Enter an exact username" required />
+        <div class="member-action-buttons"><button class="button kick-button" type="submit" name="action" value="kick">Kick</button><button class="button ban-button" type="submit" name="action" value="ban">Ban</button></div>
+      </form>
+      <p class="bot-local-note">Owner access is based only on the entered username in this demo; without real account authentication, it is not secure. Actions apply only in this browser.</p>
+    </dialog>
+    <dialog class="bot-dialog" id="botDialog" aria-labelledby="botDialogTitle">
+      <div class="bot-dialog-header"><div><p class="eyebrow">COMMUNITY TOOLS</p><h2 id="botDialogTitle">Manage bots</h2></div><button class="icon-button" id="closeBotDialog" type="button" aria-label="Close bot manager">×</button></div>
+      <p class="bot-dialog-copy">Create a local demo bot with an optional introduction in a channel.</p>
+      <form id="botForm" class="bot-form">
+        <label for="botName">Bot name</label>
+        <input id="botName" name="botName" type="text" maxlength="24" placeholder="e.g. welcome-bot" required />
+        <label for="botChannel">Channel</label>
+        <select id="botChannel" name="botChannel"><option value="general"># general</option><option value="introductions"># introductions</option><option value="showcase"># showcase</option><option value="help"># help</option><option value="off-topic"># off-topic</option><option value="server-ip"># server-ip</option></select>
+        <label for="botMessage">Introduction message <span>(optional)</span></label>
+        <textarea id="botMessage" name="botMessage" maxlength="300" rows="3" placeholder="Say hello to the community..."></textarea>
+        <button class="button discord-button" type="submit">Add bot</button>
+      </form>
+      <div class="bot-list-section"><h3>Your bots</h3><div id="botList" class="bot-list"></div></div>
+      <p class="bot-local-note">Bots are saved only in this browser. Connecting real bot services requires a backend.</p>
+    </dialog>
+    <dialog class="bot-dialog payment-dialog" id="paymentDialog" aria-labelledby="paymentDialogTitle">
+      <div class="bot-dialog-header"><div><p class="eyebrow">RANK CHECKOUT</p><h2 id="paymentDialogTitle">Choose a payment method</h2></div><button class="icon-button" id="closePaymentDialog" type="button" aria-label="Close payment options">×</button></div>
+      <p class="bot-dialog-copy" id="paymentRankSummary">Select a payment option for your rank.</p>
+      <div class="selected-rank-preview"><span>RANK YOU SELECTED</span><strong id="selectedRankName">—</strong></div>
+      <div class="payment-options">
+        <button class="payment-option" type="button" data-payment="Paytm"><span class="payment-logo paytm-logo" aria-hidden="true">paytm</span><span><strong>Paytm</strong><small>Coming soon · Pay with Paytm UPI</small></span><span class="payment-arrow" aria-hidden="true">›</span></button>
+        <button class="payment-option" type="button" data-payment="PhonePe"><span class="payment-logo phonepe-logo" aria-hidden="true">पे</span><span><strong>PhonePe</strong><small>Coming soon · Pay with PhonePe UPI</small></span><span class="payment-arrow" aria-hidden="true">›</span></button>
+        <button class="payment-option" type="button" data-payment="Google Pay"><span class="payment-logo gpay-logo" aria-hidden="true"><span>G</span></span><span><strong>Google Pay</strong><small>Coming soon · Pay with Google Pay UPI</small></span><span class="payment-arrow" aria-hidden="true">›</span></button>
+      </div>
+      <p class="bot-local-note">Demo only: payments are not processed and no money will be charged. Connect a payment provider to accept real payments.</p>
+    </dialog>
+    <div class="conversation-context-menu hidden" id="conversationContextMenu" role="menu" aria-label="Conversation options">
+      <button type="button" role="menuitem" id="muteConversationOption">Mute chat</button>
+      <button type="button" role="menuitem" id="deleteConversationOption">Delete chat</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
